@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cham cong lam them part-time: nhap gio vao - ra, tu tinh so gio va tien luong theo gio" />
+    <title>Cham Cong &amp; Tinh Luong Part-time — Công cụ online miễn phí, riêng tư</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero-badge">⏱️</div>
+        <h1>Chấm Công & Tính Lương Part-time</h1>
+        <p class="hero-sub">Làm bao nhiêu tiếng, nhận bao nhiêu tiền? Ghi từng ca, tool cộng hết giúp bạn.</p>
+        <span class="privacy">🔒 Chạy 100% trên trình duyệt — dữ liệu không rời máy bạn</span>
+      </header>
+      <main>
+      <section class="card no-print">
+        <h2>Thêm ca làm</h2>
+        <div class="grid grid-3">
+          <div class="field"><label>Ngày</label><input type="date" id="date"></div>
+          <div class="field"><label>Giờ vào</label><input type="time" id="start" value="08:00"></div>
+          <div class="field"><label>Giờ ra</label><input type="time" id="end" value="12:00"></div>
+          <div class="field"><label>Lương / giờ (đ)</label><input type="number" id="rate" value="25000" min="0" inputmode="numeric"></div>
+          <div class="field"><label>Ghi chú</label><input id="note" placeholder="VD: Ca sáng quán cà phê"></div>
+        </div>
+        <button class="btn primary" id="btn-add">➕ Thêm ca làm</button>
+        <p class="muted" style="margin:10px 0 0">Ca qua đêm (giờ ra nhỏ hơn giờ vào) sẽ được tự cộng thêm 24 giờ.</p>
+      </section>
+      <section class="card">
+        <div class="spread" style="flex-wrap:wrap">
+          <h2 style="margin:0">Bảng chấm công</h2>
+          <input type="month" id="month" style="max-width:180px">
+        </div>
+        <div class="grid grid-3" style="margin-top:14px">
+          <div class="result"><div class="muted">Số ca</div><div class="result-big" id="s-shifts">0</div></div>
+          <div class="result"><div class="muted">Tổng giờ</div><div class="result-big" id="s-hours">0h</div></div>
+          <div class="result"><div class="muted">Tổng lương</div><div class="result-big" id="s-pay">0₫</div></div>
+        </div>
+        <div id="list" style="margin-top:14px"></div>
+      </section>
+      </main>
+      <footer>
+        <p>Làm bằng ❤️ · Riêng tư 100% · Miễn phí mãi mãi</p>
+        <p>☕ Donate: MB Bank <b>0374756847</b></p>
+      </footer>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
