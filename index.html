@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Cham cong lam them part-time: nhap gio vao - ra, tu tinh so gio va tien luong theo gio" />
     <title>Cham Cong &amp; Tinh Luong Part-time — Công cụ online miễn phí, riêng tư</title>
+    <link data-trunk rel="css" href="src/style.css" />
+    <link data-trunk rel="rust" data-wasm-opt="0" />
   </head>
   <body>
+    <noscript>Hãy bật JavaScript để trình duyệt nạp WebAssembly.</noscript>
     <div class="app">
       <header class="hero">
         <div class="hero-badge">⏱️</div>
@@ -14,15 +17,16 @@
         <p class="hero-sub">Làm bao nhiêu tiếng, nhận bao nhiêu tiền? Ghi từng ca, tool cộng hết giúp bạn.</p>
         <span class="privacy">🔒 Chạy 100% trên trình duyệt — dữ liệu không rời máy bạn</span>
       </header>
-      <main>
+      <main id="app">
+      <p class="card no-print" id="storage-warning" role="alert" hidden></p>
       <section class="card no-print">
         <h2>Thêm ca làm</h2>
         <div class="grid grid-3">
-          <div class="field"><label>Ngày</label><input type="date" id="date"></div>
-          <div class="field"><label>Giờ vào</label><input type="time" id="start" value="08:00"></div>
-          <div class="field"><label>Giờ ra</label><input type="time" id="end" value="12:00"></div>
-          <div class="field"><label>Lương / giờ (đ)</label><input type="number" id="rate" value="25000" min="0" inputmode="numeric"></div>
-          <div class="field"><label>Ghi chú</label><input id="note" placeholder="VD: Ca sáng quán cà phê"></div>
+          <div class="field"><label for="date">Ngày</label><input type="date" id="date"></div>
+          <div class="field"><label for="start">Giờ vào</label><input type="time" id="start" value="08:00"></div>
+          <div class="field"><label for="end">Giờ ra</label><input type="time" id="end" value="12:00"></div>
+          <div class="field"><label for="rate">Lương / giờ (đ)</label><input type="number" id="rate" value="25000" min="0" inputmode="numeric"></div>
+          <div class="field"><label for="note">Ghi chú</label><input id="note" placeholder="VD: Ca sáng quán cà phê"></div>
         </div>
         <button class="btn primary" id="btn-add">➕ Thêm ca làm</button>
         <p class="muted" style="margin:10px 0 0">Ca qua đêm (giờ ra nhỏ hơn giờ vào) sẽ được tự cộng thêm 24 giờ.</p>
@@ -46,6 +50,5 @@
       </footer>
     </div>
     <div id="toast" class="toast" role="status"></div>
-    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
